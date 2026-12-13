@@ -664,8 +664,8 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 name = "Verkehrsunfalldaten"
 description = "Verkehrsunfalldaten"
-version = "3.4.1";
+version = "3.4.2";
 author = "Jens Kutschke"
-updated = "26.06.2026"
+updated = "13.12.2026"
 
 

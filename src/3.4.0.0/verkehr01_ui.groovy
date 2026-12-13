@@ -832,6 +832,11 @@ public class verkehr01_ui implements com.jdimension.jlawyer.client.plugins.form.
     JCheckBox chkSonstigeKosten6Diff;
 
     JCheckBox chkWeiternutzung;
+    JCheckBox chkFinanziert;
+    JLabel lblLeasinggeber;
+    JTextField txtLeasinggeber;
+    JLabel lblLeasingVertragsNr;
+    JTextField txtLeasingVertragsNr;
     JPanel pnlHaltefrist;
 
     JComboBox cmbNutzAusfallGruppe;
@@ -928,6 +933,7 @@ public class verkehr01_ui implements com.jdimension.jlawyer.client.plugins.form.
         toggleSchadentyp();
         togglePrivatGeschaeft();
         toggleWeiternutzung();
+        toggleFinanziert();
         
         berechnen(txtReparaturKosten, txtReparaturKostenMwst, txtReparaturKostenReg, txtReparaturKostenDiff);
         berechnen(txtNfa, txtNfaMwst, txtNfaReg, txtNfaDiff, true)
@@ -966,6 +972,7 @@ public class verkehr01_ui implements com.jdimension.jlawyer.client.plugins.form.
         toggleSchadentyp();
         togglePrivatGeschaeft();
         toggleWeiternutzung();
+        toggleFinanziert();
         
         berechnen(txtReparaturKosten, txtReparaturKostenMwst, txtReparaturKostenReg, txtReparaturKostenDiff);
         berechnen(txtNfa, txtNfaMwst, txtNfaReg, txtNfaDiff, true)
@@ -1532,10 +1539,34 @@ public class verkehr01_ui implements com.jdimension.jlawyer.client.plugins.form.
                                             label(text: '   ')
                                         }
                                         td {
-                                            checkBox(text: 'finanziert / geleast', clientPropertyJlawyerdescription: "Fahrzeug Mandant ist finanziert/geleast", clientPropertyAiPromptKey: "fahrzeug_finanziert", clientPropertyAiPromptDescription: "Ist das Fahrzeug des Mandanten / Anspruchstellers finanziert oder geleast? Zulässige Werte: ja, nein", name: "_FINANZIERT", selected: false)
+                                            chkFinanziert = checkBox(text: 'finanziert / geleast', clientPropertyJlawyerdescription: "Fahrzeug Mandant ist finanziert/geleast", clientPropertyAiPromptKey: "fahrzeug_finanziert", clientPropertyAiPromptDescription: "Ist das Fahrzeug des Mandanten / Anspruchstellers finanziert oder geleast? Zulässige Werte: ja, nein", name: "_FINANZIERT", selected: false, actionPerformed: {
+                                                    toggleFinanziert()
+                                                })
                                         }
                                         td {
-                                    
+
+                                        }
+                                    }
+                                    tr {
+                                        td {
+                                            lblLeasinggeber = label(text: 'Leasinggeber / Bank:')
+                                        }
+                                        td {
+                                            txtLeasinggeber = textField(id: 'sLeasinggeber', clientPropertyJlawyerdescription: "Leasinggeber / finanzierende Bank Mandant", clientPropertyAiPromptKey: "fahrzeug_leasinggeber", clientPropertyAiPromptDescription: "Name des Leasinggebers bzw. der finanzierenden Bank des Fahrzeugs des Mandanten / Anspruchstellers, falls das Fahrzeug geleast oder finanziert ist", name: "_LEASINGGEBER", text: '', columns:20)
+                                        }
+                                        td {
+
+                                        }
+                                    }
+                                    tr {
+                                        td {
+                                            lblLeasingVertragsNr = label(text: 'Leasing-/Finanz.-Vertragsnr.:')
+                                        }
+                                        td {
+                                            txtLeasingVertragsNr = textField(id: 'sLeasingVertragsNr', clientPropertyJlawyerdescription: "Leasing-/Finanzierungsvertragsnummer Mandant", clientPropertyAiPromptKey: "fahrzeug_leasingvertragsnummer", clientPropertyAiPromptDescription: "Vertragsnummer des Leasing- oder Finanzierungsvertrags für das Fahrzeug des Mandanten / Anspruchstellers", name: "_LEASINGVERTRNR", text: '', columns:20)
+                                        }
+                                        td {
+
                                         }
                                     }
                                     tr {
@@ -3148,6 +3179,7 @@ public class verkehr01_ui implements com.jdimension.jlawyer.client.plugins.form.
             txtReparaturEnde.putClientProperty("JTextField.showClearButton", true)
             txtReparaturRechnung.putClientProperty("JTextField.showClearButton", true)
             toggleWeiternutzung();
+            toggleFinanziert();
         }
 
         return SCRIPTPANEL;
@@ -3156,6 +3188,16 @@ public class verkehr01_ui implements com.jdimension.jlawyer.client.plugins.form.
     
     private void toggleWeiternutzung() {
         pnlHaltefrist.setVisible(chkWeiternutzung.isSelected());
+    }
+
+    private void toggleFinanziert() {
+        boolean finanziert = chkFinanziert.isSelected();
+        lblLeasinggeber.setVisible(finanziert);
+        txtLeasinggeber.setVisible(finanziert);
+        lblLeasingVertragsNr.setVisible(finanziert);
+        txtLeasingVertragsNr.setVisible(finanziert);
+        SCRIPTPANEL.revalidate();
+        SCRIPTPANEL.repaint();
     }
 
     private void togglePrivatGeschaeft() {
